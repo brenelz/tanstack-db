@@ -13,7 +13,7 @@ function App() {
   const peopleCollection = createCollection(queryCollectionOptions({
     queryKey: ['people'],
     queryFn: () => getPeople(),
-    getKey: (person) => person.id,
+    getKey: (person) => person.id2,
     queryClient: queryClient,
     onInsert: async ({ transaction }) => {
       const people = transaction.mutations.map(m => m.modified)
@@ -27,7 +27,7 @@ function App() {
     <div class="p-4">
       <h1 class="text-2xl mb-4">People list from Swapi</h1>
       <button onClick={() => {
-        peopleCollection.insert({ id: Math.random(), name: 'John Doe222222' })
+        peopleCollection.insert({ id2: 3, name: 'John Doe222222' })
       }}>Add person</button>
       <ul>
         {peopleQuery.data?.map((person) => (
